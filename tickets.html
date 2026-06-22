@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Купить билеты — Музей Лидского пива</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* Дополнительные стили для страницы билетов */
+        .ticket-hero {
+            background: linear-gradient(165deg, var(--dark) 0%, #2f261e 60%, #1f1813 100%);
+            padding: 140px 0 60px;
+            color: #fff;
+        }
+        .ticket-hero .section-title {
+            color: #fff;
+        }
+        .ticket-hero .section-subtitle {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .ticket-form-wrap {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 48px 40px;
+            box-shadow: var(--shadow);
+            margin-top: -40px;
+            position: relative;
+            z-index: 2;
+        }
+        .ticket-form-wrap .form-group {
+            margin-bottom: 24px;
+        }
+        .ticket-form-wrap label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--dark);
+        }
+        .ticket-form-wrap input,
+        .ticket-form-wrap select,
+        .ticket-form-wrap textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #e0d6c8;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            background: var(--cream);
+            transition: var(--transition);
+            color: var(--text);
+        }
+        .ticket-form-wrap input:focus,
+        .ticket-form-wrap select:focus,
+        .ticket-form-wrap textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(201,168,76,0.15);
+        }
+        .ticket-form-wrap textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .ticket-form-wrap .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .ticket-form-wrap .price-hint {
+            background: var(--warm);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+        .ticket-form-wrap .price-hint strong {
+            color: var(--gold-dark);
+        }
+        .ticket-form-wrap .btn-primary {
+            width: 100%;
+            text-align: center;
+            font-size: 1.1rem;
+            padding: 16px;
+        }
+
+        /* Адаптив */
+        @media (max-width: 768px) {
+            .ticket-form-wrap {
+                padding: 32px 20px;
+            }
+            .ticket-form-wrap .form-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .ticket-hero {
+                padding: 120px 0 40px;
+            }
+        }
+        @media (max-width: 480px) {
+            .ticket-form-wrap .price-hint {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER (такой же, как на главной) ===== -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                🍺 <span>Музей</span><span class="badge">Lida</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#features">О музее</a></li>
+                <li><a href="index.html#facts">Факты</a></li>
+                <li><a href="index.html#info">Разделы</a></li>
+                <li><a href="index.html#contact">Контакты</a></li>
+                <li><a href="tickets.html" class="nav-cta">🎫 Билеты</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== HERO для страницы билетов ===== -->
+    <section class="ticket-hero">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-label" style="background:rgba(201,168,76,0.15);color:var(--gold-light);">
+                    🎟️ Бронирование
+                </span>
+                <h1 class="section-title">Купить билеты в музей</h1>
+                <p class="section-subtitle">
+                    Выберите удобную дату и время, заполните форму – и мы ждём вас на экскурсию!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ФОРМА БРОНИРОВАНИЯ ===== -->
+    <section style="padding: 0 0 80px;">
+        <div class="container">
+            <div class="ticket-form-wrap">
+                <form id="ticketForm" action="#" method="POST">
+                    <!-- Подсказка по ценам -->
+                    <div class="price-hint">
+                        <span>🍺 <strong>Взрослый билет</strong> – 15 BYN</span>
+                        <span>🧒 <strong>Детский (до 12 лет)</strong> – 8 BYN</span>
+                        <span>👨‍👩‍👧‍👦 <strong>Семейный (2 взр. + 2 дет.)</strong> – 35 BYN</span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Дата экскурсии *</label>
+                            <input type="date" id="date" name="date" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Время *</label>
+                            <select id="time" name="time" required>
+                                <option value="">Выберите сеанс</option>
+                                <option value="10:00">10:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="18:00">18:00</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adults">Взрослые (кол-во) *</label>
+                            <input type="number" id="adults" name="adults" min="0" value="1" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="children">Дети (кол-во)</label>
+                            <input type="number" id="children" name="children" min="0" value="0" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ticketType">Тип билета</label>
+                        <select id="ticketType" name="ticketType">
+                            <option value="standard">Стандартный</option>
+                            <option value="family">Семейный</option>
+                            <option value="group">Групповой (от 10 чел.)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Ваше имя *</label>
+                            <input type="text" id="name" name="name" placeholder="Иван Петров" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Телефон *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+375 29 123 45 67" required />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="ivan@example.com" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comment">Дополнительные пожелания</label>
+                        <textarea id="comment" name="comment" placeholder="Например, нужна экскурсия на английском, есть дети-колясочники и т.п."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">✅ Забронировать билеты</button>
+                </form>
+                <p style="margin-top: 16px; font-size: 0.85rem; color: var(--text-light); text-align: center;">
+                    * Поля обязательны для заполнения. После отправки формы с вами свяжется наш менеджер для подтверждения.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER (такой же) ===== -->
+    <footer class="footer">
+        <div class="container">
+            <span class="logo-sm">🍺 Музей Лидского пива</span>
+            <span>© 2026 · Все права защищены</span>
+            <span>
+                <a href="#">Политика конфиденциальности</a>
+            </span>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.header')) {
+                navLinks.classList.remove('open');
+            }
+        });
+
+        // Простая валидация даты (не даём выбрать прошлые дни)
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('date');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        });
+    </script>
+
+</body>
+</html>
